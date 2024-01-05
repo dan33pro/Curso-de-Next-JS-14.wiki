@@ -67,4 +67,27 @@ export default function Category(props: CategoryProps) {
 
 > Como estamos usando TypeScript tenemos que usar una interface para especificar que estamos recibiendo en nuestros parametros.
 
+# Cómo crear Layout en Next.js
+
+Los **Layout** son distribuciones que mantenemos fijas en nuestras rutas, es decir, son nuestra herramienta para mantener presentes componentes en una o más rutas, este tipo de escenarios son muy comunes cuando queremos mantener nuestros **Header** o algún **Nav** entre otros elementos.
+
+En **Next.js** tenemos dos tipos de **Layout** nuestro `RootLayout` que se encargará de empapelar toda nuestra app, y los `Layout` específicos, que cumplen la misma función que nuestro `RootLayout`, pero a nivel de ruta, donde la persistencia de los elementos que asignemos dentro de nuestros `Layout` específicos se dará de forma jerárquica, esto hablando en temas de anidación de rutas.
+
+> En el caso de nuestro proyecto, primero veremos nuestro `RootLayout`, en la ruta `store` no disponemos de un **Layout** por lo que solo se vera nuestro `RootLayout`, pero en la ruta dinamica `[category]` vamos a tener un `Layout` especifico que aplicara para esta ruta y todas las demas rutas que anidemos dentro de esta, por lo que veremos primero nuestro `RootLayout` y luego nuestro `Layout` especifico.
+
+1. Creamos un archivo `layout.tsx` en nuestra ruta `src/app/store/[category]` con:
+```tsx
+const Layout = ({ children }: { children: React.ReactNode}) => {
+    return (
+        <main>
+            <nav>Navegación de las categorías</nav>
+            {children}
+        </main>
+    );
+};
+
+export default Layout;
+``` 
+
+Con esto ya tenemos nuestro `Layout` para la ruta **[categories]** y todas las anidadas en esta.
 
