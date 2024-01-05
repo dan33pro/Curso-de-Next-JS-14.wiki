@@ -93,3 +93,6 @@ export default Layout;
 
 Con esto ya tenemos nuestro `Layout` para la ruta **[categories]** y todas las anidadas en esta.
 
+***
+
+# Cómo funciona la navegación en Next.js
