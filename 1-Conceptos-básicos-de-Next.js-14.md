@@ -96,3 +96,22 @@ Con esto ya tenemos nuestro `Layout` para la ruta **[categories]** y todas las a
 ***
 
 # Cómo funciona la navegación en Next.js
+
+La navegación tradicional la hacíamos a través del elemento **anchor** `<a>` que realiza las peticiones de redirección, sin embargo, cuando trabajamos con **Next.js** el renderizado de la web se realiza desde el servidor, por lo que, usar esta etiqueta tradicional, resulta costoso entre cada redirección, en su lugar podemos usar `Link` que facilita la redirección y mantiene el uso del caché para este proceso.
+
+1. Para usarla, tenemos que importar el elemento con:
+```tsx
+import Link from 'next/link'
+```
+
+2. Luego podemos usarla como lo haríamos con la etiqueta tradicional:
+```tsx
+<ul>
+  <Link href={'/'}>
+    <li>Home</li>
+  </Link>
+  <Link href={'/store'}>
+    <li>Store</li>
+  </Link>
+</ul>
+```
